@@ -1,0 +1,515 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#080d1d">
+
+  <title>RealShift AI | Administration</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="config.js"></script>
+
+  <script defer src="script.js"></script>
+
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<!-- ADMIN LOGIN -->
+
+<main id="authView" class="auth-screen">
+
+  <section class="login-card">
+
+    <div class="brand">
+
+      <div class="brand-icon">R</div>
+
+      <span>REALSHIFT <b>AI</b></span>
+
+    </div>
+
+    <p class="eyebrow">SECURE CONTROL CENTER</p>
+
+    <h1>Administrator Login</h1>
+
+    <p class="muted">
+
+      Sign in using an account explicitly authorized
+
+      to manage RealShift AI.
+
+    </p>
+
+    <form id="loginForm">
+
+      <label for="email">Email address</label>
+
+      <input
+
+        id="email"
+
+        type="email"
+
+        placeholder="admin@example.com"
+
+        autocomplete="username"
+
+        required
+
+      >
+
+      <label for="password">Password</label>
+
+      <input
+
+        id="password"
+
+        type="password"
+
+        placeholder="Enter your password"
+
+        autocomplete="current-password"
+
+        required
+
+      >
+
+      <button type="submit" id="loginBtn">
+
+        Sign in securely →
+
+      </button>
+
+    </form>
+
+    <button id="resetBtn" class="text-button" type="button">
+
+      Forgot password?
+
+    </button>
+
+    <p id="authMessage" class="message"></p>
+
+    <div class="security-note">
+
+      Protected administrator access. Customer accounts
+
+      cannot grant themselves administrator privileges.
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ADMIN DASHBOARD -->
+
+<main id="appView" class="dashboard hidden">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+
+      <div class="brand-icon">R</div>
+
+      <span>REALSHIFT <b>AI</b></span>
+
+    </div>
+
+    <p class="menu-label">MAIN MENU</p>
+
+    <button class="nav active" data-section="overview">
+
+      ▦ Overview
+
+    </button>
+
+    <button class="nav" data-section="users">
+
+      ♙ User Management
+
+    </button>
+
+    <button class="nav" data-section="subscriptions">
+
+      ◇ Subscriptions
+
+    </button>
+
+    <button class="nav" data-section="services">
+
+      ✧ AI Services
+
+    </button>
+
+    <button class="nav" data-section="security">
+
+      ⌑ Security & Access
+
+    </button>
+
+    <button class="nav" data-section="reports">
+
+      ▤ Reports
+
+    </button>
+
+    <div class="sidebar-bottom">
+
+      <div id="adminEmail" class="admin-email">
+
+        Administrator
+
+      </div>
+
+      <button id="logoutBtn" class="logout">
+
+        Sign out
+
+      </button>
+
+    </div>
+
+  </aside>
+
+  <section class="main-content">
+
+    <header class="topbar">
+
+      <div>
+
+        <p class="eyebrow">REALSHIFT AI / ADMINISTRATION</p>
+
+        <h2 id="pageTitle">Overview</h2>
+
+      </div>
+
+      <span class="session-status">
+
+        ● Secure session
+
+      </span>
+
+    </header>
+
+    <div id="notice" class="notice hidden"></div>
+
+    <!-- OVERVIEW -->
+
+    <section id="overviewSection" class="content-section">
+
+      <div class="welcome">
+
+        <h2>Platform Overview</h2>
+
+        <p>Welcome to your administration workspace.</p>
+
+      </div>
+
+      <div class="stats">
+
+        <article class="stat-card">
+
+          <span>REGISTERED USERS</span>
+
+          <strong id="userCount">—</strong>
+
+          <small>Profile records</small>
+
+        </article>
+
+        <article class="stat-card">
+
+          <span>SUBSCRIPTIONS</span>
+
+          <strong id="subCount">—</strong>
+
+          <small>Subscription records</small>
+
+        </article>
+
+        <article class="stat-card">
+
+          <span>AI SERVICES</span>
+
+          <strong id="serviceCount">—</strong>
+
+          <small>Configured services</small>
+
+        </article>
+
+      </div>
+
+      <div class="panel">
+
+        <h3>Platform Readiness</h3>
+
+        <div class="readiness-item">
+
+          <span class="ready">✓</span>
+
+          <div>
+
+            <b>Authentication foundation</b>
+
+            <p>Supabase authentication integration.</p>
+
+          </div>
+
+        </div>
+
+        <div class="readiness-item">
+
+          <span class="ready">✓</span>
+
+          <div>
+
+            <b>Administrator authorization</b>
+
+            <p>Database-controlled administrator access.</p>
+
+          </div>
+
+        </div>
+
+        <div class="readiness-item">
+
+          <span class="pending">○</span>
+
+          <div>
+
+            <b>Face transformation engine</b>
+
+            <p>AI processing integration required.</p>
+
+          </div>
+
+        </div>
+
+        <div class="readiness-item">
+
+          <span class="pending">○</span>
+
+          <div>
+
+            <b>Voice transformation engine</b>
+
+            <p>Real-time audio integration required.</p>
+
+          </div>
+
+        </div>
+
+        <div class="readiness-item">
+
+          <span class="pending">○</span>
+
+          <div>
+
+            <b>Windows desktop companion</b>
+
+            <p>Virtual camera and microphone integration required.</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- USERS -->
+
+    <section id="usersSection" class="content-section hidden">
+
+      <h2>User Management</h2>
+
+      <p>View registered customer profile records.</p>
+
+      <div class="panel">
+
+        <button id="refreshUsers" class="secondary-button">
+
+          Refresh Users
+
+        </button>
+
+        <div class="table-scroll">
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>Display Name</th>
+
+                <th>User ID</th>
+
+                <th>Date Created</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody id="usersTable">
+
+              <tr>
+
+                <td colspan="3">No records loaded.</td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SUBSCRIPTIONS -->
+
+    <section id="subscriptionsSection" class="content-section hidden">
+
+      <h2>Subscriptions</h2>
+
+      <div class="panel">
+
+        <h3>Billing Management</h3>
+
+        <p>
+
+          Payment provider integration is required before
+
+          subscription management can become operational.
+
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- AI SERVICES -->
+
+    <section id="servicesSection" class="content-section hidden">
+
+      <h2>AI Services</h2>
+
+      <div class="service-grid">
+
+        <div class="panel">
+
+          <h3>Face Transformation</h3>
+
+          <p>Real-time face processing engine.</p>
+
+          <span class="pending-label">Not connected</span>
+
+        </div>
+
+        <div class="panel">
+
+          <h3>Voice Transformation</h3>
+
+          <p>Real-time voice processing engine.</p>
+
+          <span class="pending-label">Not connected</span>
+
+        </div>
+
+        <div class="panel">
+
+          <h3>Desktop Companion</h3>
+
+          <p>Windows virtual camera and microphone.</p>
+
+          <span class="pending-label">Not connected</span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SECURITY -->
+
+    <section id="securitySection" class="content-section hidden">
+
+      <h2>Security & Access</h2>
+
+      <div class="panel">
+
+        <h3>Administrator Protection</h3>
+
+        <p>
+
+          Administrator permissions are controlled through
+
+          the Supabase database.
+
+        </p>
+
+        <p>
+
+          Privileged account actions require secure
+
+          server-side authorization and audit logging.
+
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- REPORTS -->
+
+    <section id="reportsSection" class="content-section hidden">
+
+      <h2>Reports</h2>
+
+      <div class="panel">
+
+        <h3>Platform Reports</h3>
+
+        <p>
+
+          Reports will display verified platform activity
+
+          after secure event tracking is implemented.
+
+        </p>
+
+      </div>
+
+    </section>
+
+    <footer>
+
+      REALSHIFT AI ADMINISTRATION · SECURE FOUNDATION
+
+    </footer>
+
+  </section>
+
+</main>
+
+</body>
+
+</html>
